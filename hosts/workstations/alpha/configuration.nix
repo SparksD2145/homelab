@@ -41,6 +41,7 @@
   # Add system packages
   environment.systemPackages = with pkgs; [
     v4l-utils
+    openlogi
   ];
 
   # Enable flatpak
