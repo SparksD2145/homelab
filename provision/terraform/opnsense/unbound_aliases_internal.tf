@@ -43,19 +43,10 @@ resource "opnsense_unbound_host_alias" "svc-alertmanager-sparks-codes" {
   domain      = "sparks.codes"
 }
 
-resource "opnsense_unbound_host_alias" "svc-auth-sparks-codes" {
-  override = opnsense_unbound_host_override.lb-internal-services.id
-
-  enabled     = true
-  description = "Keycloak authentication"
-  hostname    = "auth"
-  domain      = "sparks.codes"
-}
-
 resource "opnsense_unbound_host_alias" "svc-bambu-studio-sparks-codes" {
   override = opnsense_unbound_host_override.lb-internal-services.id
 
-  enabled     = true
+  enabled     = false
   description = "Bambu Studio 3d printer control"
   hostname    = "bambu-studio"
   domain      = "sparks.codes"
@@ -79,15 +70,6 @@ resource "opnsense_unbound_host_alias" "svc-books-sparks-codes" {
   domain      = "sparks.codes"
 }
 
-resource "opnsense_unbound_host_alias" "svc-books-backend-sparks-codes" {
-  override = opnsense_unbound_host_override.lb-internal-services.id
-
-  enabled     = true
-  description = "Calibre books server"
-  hostname    = "books-backend"
-  domain      = "sparks.codes"
-}
-
 resource "opnsense_unbound_host_alias" "svc-hermes-sparks-codes" {
   override = opnsense_unbound_host_override.lb-internal-services.id
 
@@ -104,15 +86,6 @@ resource "opnsense_unbound_host_alias" "svc-home-sparks-codes" {
   enabled     = true
   description = "Home Assistant"
   hostname    = "home"
-  domain      = "sparks.codes"
-}
-
-resource "opnsense_unbound_host_alias" "svc-codeserver-home-sparks-codes" {
-  override = opnsense_unbound_host_override.lb-internal-services.id
-
-  enabled     = true
-  description = "Home assistant vs code server"
-  hostname    = "codeserver-home"
   domain      = "sparks.codes"
 }
 
@@ -134,15 +107,6 @@ resource "opnsense_unbound_host_alias" "svc-esphome-sparks-codes" {
   domain      = "sparks.codes"
 }
 
-resource "opnsense_unbound_host_alias" "svc-codeserver-esphome-sparks-codes" {
-  override = opnsense_unbound_host_override.lb-internal-services.id
-
-  enabled     = true
-  description = "ESPHome VS code server"
-  hostname    = "codeserver-esphome"
-  domain      = "sparks.codes"
-}
-
 resource "opnsense_unbound_host_alias" "svc-mqtt-dashboard-sparks-codes" {
   override = opnsense_unbound_host_override.lb-internal-services.id
 
@@ -161,7 +125,7 @@ resource "opnsense_unbound_host_alias" "svc-frigate-sparks-codes" {
   domain      = "sparks.codes"
 }
 
-resource "opnsense_unbound_host_alias" "svc-git-iwrite-software" {
+resource "opnsense_unbound_host_alias" "svc-forgejo-iwrite-software" {
   override = opnsense_unbound_host_override.lb-internal-services.id
 
   enabled     = true
@@ -308,7 +272,7 @@ resource "opnsense_unbound_host_alias" "svc-speed-test" {
 resource "opnsense_unbound_host_alias" "svc-torrents-sparks-codes" {
   override = opnsense_unbound_host_override.lb-internal-services.id
 
-  enabled     = true
+  enabled     = false
   description = "Qbittorrent frontend"
   hostname    = "torrents"
   domain      = "sparks.codes"
