@@ -33,3 +33,6 @@ secrets
 # AI
 .omo
 .codegraph
+
+# node
+node_modules/
