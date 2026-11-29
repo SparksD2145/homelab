@@ -6,7 +6,7 @@ resource "opnsense_dnsmasq_host" "mikrotik_switch" {
   is_local_domain    = true
 }
 
-resource "opnsense_dnsmasq_host" "1gbe_poe_switch" {
+resource "opnsense_dnsmasq_host" "gbe_poe_switch" {
   hostname           = "1gbe-poe-switch"
   ip_addresses       = ["10.10.0.3"]
   hardware_addresses = ["78:8a:20:fd:a9:28"]
@@ -238,7 +238,7 @@ resource "opnsense_dnsmasq_host" "sophie_steamdeck" {
   is_local_domain    = true
 }
 
-resource "opnsense_dnsmasq_host" "3d_printer" {
+resource "opnsense_dnsmasq_host" "bambu_printer" {
   hostname           = "3d-printer"
   ip_addresses       = ["10.10.103.1"]
   hardware_addresses = ["94:a9:90:2a:03:b8"]
