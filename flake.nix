@@ -25,6 +25,9 @@
     # comin, used for managing gitops configurations
     comin.url = "github:nlewo/comin";
     comin.inputs.nixpkgs.follows = "nixpkgs";
+
+    openlogi.url = "github:AprilNEA/OpenLogi?dir=packaging";
+    openlogi.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
