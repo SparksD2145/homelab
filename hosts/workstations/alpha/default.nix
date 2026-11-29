@@ -12,15 +12,6 @@
       # Shared Host Modules
       self.nixosModules.hosts-global
       self.nixosModules.hosts-workstations-shared
-
-      # Add OpenLogi
-      inputs.openlogi.nixosModules.default
-      {
-        programs.openlogi = {
-          enable = true;
-          launchAtLogin = true;
-        };
-      }
     ];
   };
 }

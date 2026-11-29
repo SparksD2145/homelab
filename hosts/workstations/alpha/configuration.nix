@@ -59,6 +59,9 @@
   # Install firefox.
   programs.firefox.enable = true;
 
+  # Add openlogi
+  programs.openlogi.enable = true;
+
   # Add OBS Studio
   programs.obs-studio = {
     enable = true;
