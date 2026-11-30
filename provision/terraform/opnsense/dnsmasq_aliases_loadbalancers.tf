@@ -1,7 +1,7 @@
 resource "opnsense_dnsmasq_host" "lb-unifi" {
   description = "Unifi Network Application"
 
-  hostname     = "unifi"
+  hostname     = "unifi-actual"
   domain       = "sparks.codes"
   ip_addresses = ["10.10.201.2"]
 }
