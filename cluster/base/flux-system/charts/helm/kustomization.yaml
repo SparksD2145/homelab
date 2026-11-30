@@ -30,10 +30,10 @@ resources:
   - k8s-at-home-charts.yaml
   - k8s-at-home-libraries-charts.yaml
   - kasten-charts.yaml
+  - kedacore-charts.yaml
   - kube-sigs-charts.yaml
   - kuberhealthy-charts.yaml
   - kubernetes-stable-charts.yaml
-  - kubernetes-dashboard-charts.yaml
   - kyverno-charts.yaml
   - lwolf-charts.yaml
   - mailu-charts.yaml

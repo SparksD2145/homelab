@@ -8,6 +8,7 @@ resources:
   - development.yaml
   - games.yaml
   - home.yaml
+  - keda.yaml
   - kopiur-system.yaml
   - media.yaml
   - metallb-system.yaml

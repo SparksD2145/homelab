@@ -7,4 +7,5 @@ resources:
   - databases
   - monitoring
   - networking
+  - scaling
   - storage
