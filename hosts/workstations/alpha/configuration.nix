@@ -50,6 +50,7 @@
     packages = [
       "app.freelens.Freelens"
       "com.github.wwmm.easyeffects"
+      "com.usebottles.bottles"
     ];
   };
 
