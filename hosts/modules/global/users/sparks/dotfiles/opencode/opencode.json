@@ -1,42 +1,23 @@
 {
+    "$schema": "https://opencode.ai/config.json",
     "update": "disable",
-    "model": "localai/qwen3.8-27b-q8",
     "providers": {
         "localai": {
+            "name": "local-ai.sparks.codes",
             "package": "aisdk:@ai-sdk/openai-compatible",
             "settings": {
                 "baseURL": "https://local-ai.sparks.codes/v1",
                 "chunkTimeout": false,
-                "apiKey": "{file:~/.config/opencode/localai-auth.txt}"
-            },
-            "models": {
-                "gemma4-26b-a4b-it-qat": {
-                    "limit": {
-                        "context": 128000,
-                        "output": 65536
-                    }
-                },
-                "qwen3.8-27b-q4": {
-                    "limit": {
-                        "context": 200000,
-                        "output": 65536
-                    }
-                },
-                "qwen3.8-27b-q8": {
-                    "limit": {
-                        "context": 200000,
-                        "output": 65536
-                    }
-                },
-                "qwen3.8-27b-obliterated-q4": {
-                    "limit": {
-                        "context": 200000,
-                        "output": 65536
-                    }
+                "apiKey": "{file:~/.config/opencode/localai-auth.txt}",
+                "modelsDiscovery": {
+                    "enabled": true,
+                    "smartModelName": true
                 }
             }
         }
     },
     "lsp": {},
-    "plugins": []
+    "plugins": [
+        "opencode-models-discovery"
+    ]
 }
