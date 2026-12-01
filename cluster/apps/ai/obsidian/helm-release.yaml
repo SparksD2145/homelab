@@ -27,6 +27,62 @@ spec:
               TZ: "America/Chicago"
               PUID: 10000
               PGID: 10000
+
+          vault-cortex:
+            image:
+              repository: ghcr.io/aliasunder/vault-cortex
+              tag: 1.2.1
+            envFrom:
+              - secretRef:
+                  name: obsidian-secrets
+            env:
+              PORT: "8000"
+              HOST: "0.0.0.0"
+              VAULT_PATH: /vault/sparks
+              INDEX_DB_PATH: /data/index.db
+              PUBLIC_URL: https://obsidian.sparks.codes/cortex
+
+              # Client-IP trust for rate limiting (see .env.example): the defaults
+              # are safe with nothing in front of the server; set TRUST_PROXY_HOPS=1
+              # when a proxy or tunnel sits in front.
+              TRUST_PROXY_HOPS: "1"
+              TRUST_FORWARDED_HOPS: "1"
+              EMBEDDING_ENABLED: true
+              RERANK_MODE: blended
+              MEMORY_ENABLED: true
+              FILE_TOOLS_ENABLED: true
+              READONLY_MODE: false
+              DISABLED_TOOLS: ""
+              MEMORY_DIR: "About Me"
+              LOG_LEVEL: info
+              LOG_DIR: none
+              LOG_RETENTION_DAYS: "90"
+              LOG_MAX_DAILY_MB: "25"
+              TZ: "America/Chicago"
+              # Windows: set WINDOWS_MODE=true in .env when your vault is on a C: drive
+              # (polling watcher + rename-based moves across the Docker Desktop/WSL2 bridge).
+              WINDOWS_MODE: false
+              MAX_FILE_BYTES: "52428800"
+              MAX_IMAGE_OUTPUT_BYTES: "49152"
+              MAX_PDF_RENDER_PAGES: "5"
+              # Days a note or file deleted under Obsidian's default "Move to system trash"
+              # setting stays in .trash/ before the server cleans it up (none = keep forever).
+              TRASH_RETENTION_DAYS: "30"
+              # Optional overrides. When unset, the server applies smart defaults
+              # (<MEMORY_DIR>/<DAILY_NOTES_FOLDER> below are the resolved values, defaults "About Me" / "Daily Notes"):
+              #   PROTECTED_PATHS           default: "<MEMORY_DIR>, <DAILY_NOTES_FOLDER>" (blocked from vault_delete_note and vault_delete_file)
+              #   ORPHAN_EXCLUDE_FOLDERS    default: "<DAILY_NOTES_FOLDER>, Templates, <MEMORY_DIR>" (excluded from vault_find_orphans)
+              #   (neither default adds a daily folder when the daily notes folder setting is the vault root or empty)
+              #   SERVICE_DOCUMENTATION_URL default: https://github.com/aliasunder/vault-cortex
+              #   DAILY_NOTES_FOLDER        default: read from the vault's .obsidian/daily-notes.json (an empty folder
+              #                             there follows Obsidian's new-note location), else "Daily Notes"; set / for the vault root
+              #   DAILY_NOTES_FORMAT        default: read from the vault's .obsidian/daily-notes.json, else "YYYY-MM-DD"
+              # PROTECTED_PATHS: ${PROTECTED_PATHS:-}
+              # ORPHAN_EXCLUDE_FOLDERS: ${ORPHAN_EXCLUDE_FOLDERS:-}
+              # SERVICE_DOCUMENTATION_URL: ${SERVICE_DOCUMENTATION_URL:-}
+              # DAILY_NOTES_FOLDER: ${DAILY_NOTES_FOLDER:-}
+              # DAILY_NOTES_FORMAT: ${DAILY_NOTES_FORMAT:-}
+
     persistence:
       config:
         enabled: true
@@ -37,6 +93,10 @@ spec:
             main:
               - path: /config
                 subPath: obsidian
+            vault-cortex:
+              - path: /vault
+                subPath: obsidian
+
       cache:
         enabled: true
         type: emptyDir
@@ -44,6 +104,18 @@ spec:
         sizeLimit: 1Gi
         globalMounts:
           - path: /dev/shm
+
+      mcp-data:
+        enabled: true
+        type: persistentVolumeClaim
+        accessMode: ReadWriteMany
+        storageClass: ceph-filesystem
+        size: 10Gi
+        advancedMounts:
+          main:
+            vault-cortex:
+              - path: /data
+
     service:
       main:
         controller: main
@@ -51,8 +123,12 @@ spec:
         ports:
           http:
             port: 3000
-          mcp:
-            port: 27123
+      vault-cortex:
+        controller: vault-cortex
+        type: ClusterIP
+        ports:
+          http:
+            port: 8000
     ingress:
       main:
         enabled: true
@@ -70,11 +146,11 @@ spec:
                 service:
                   identifier: main
                   port: http
-              - path: /mcp-server
+              - path: /cortex
                 pathType: Prefix
                 service:
-                  identifier: main
-                  port: mcp
+                  identifier: vault-cortex
+                  port: http
         tls:
           - secretName: acme-crt-secret-sparks-codes
             hosts:
