@@ -28,7 +28,9 @@ spec:
               PUID: 10000
               PGID: 10000
 
-          vault-cortex:
+      vault-cortex:
+        containers:
+          main:
             image:
               repository: ghcr.io/aliasunder/vault-cortex
               tag: 1.2.1
@@ -38,9 +40,9 @@ spec:
             env:
               PORT: "8000"
               HOST: "0.0.0.0"
-              VAULT_PATH: /vault/sparks
+              VAULT_PATH: /obsidian/vault/sparks
               INDEX_DB_PATH: /data/index.db
-              PUBLIC_URL: https://obsidian.sparks.codes/cortex
+              PUBLIC_URL: https://obsidian-cortex.sparks.codes/
 
               # Client-IP trust for rate limiting (see .env.example): the defaults
               # are safe with nothing in front of the server; set TRUST_PROXY_HOPS=1
@@ -93,8 +95,9 @@ spec:
             main:
               - path: /config
                 subPath: obsidian
-            vault-cortex:
-              - path: /vault
+          vault-cortex:
+            main:
+              - path: /obsidian
                 subPath: obsidian
 
       cache:
@@ -112,8 +115,8 @@ spec:
         storageClass: ceph-filesystem
         size: 10Gi
         advancedMounts:
-          main:
-            vault-cortex:
+          vault-cortex:
+            main:
               - path: /data
 
     service:
@@ -146,7 +149,20 @@ spec:
                 service:
                   identifier: main
                   port: http
-              - path: /cortex
+        tls:
+          - secretName: acme-crt-secret-sparks-codes
+            hosts:
+              - *host
+
+      vault-cortex:
+        enabled: true
+        className: traefik
+        annotations:
+          hajimari.io/enable: "false"
+        hosts:
+          - host: &host-cortex "obsidian-cortex.sparks.codes"
+            paths:
+              - path: /
                 pathType: Prefix
                 service:
                   identifier: vault-cortex
@@ -154,4 +170,4 @@ spec:
         tls:
           - secretName: acme-crt-secret-sparks-codes
             hosts:
-              - *host
+              - *host-cortex
