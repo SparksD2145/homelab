@@ -19,5 +19,16 @@
     "lsp": {},
     "plugins": [
         "opencode-models-discovery"
-    ]
+    ],
+    "mcp": {
+        "servers": {
+            "vault-cortex": {
+                "type": "remote",
+                "url": "https://obsidian-cortex.sparks.codes/mcp",
+                "headers": {
+                    "Authorization": "Bearer {file:~/.config/opencode/vault-cortex-auth.txt}"
+                }
+            }
+        }
+    }
 }

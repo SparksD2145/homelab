@@ -17,4 +17,14 @@
     key = "localai";
     format = "yaml";
   };
+
+  sops.secrets.VAULT_CODEX_TOKEN = {
+    mode = "0440";
+    owner = config.users.users.sparks.name;
+    group = config.users.users.sparks.group;
+    sopsFile = ./auth.sops.yaml;
+    path = "/home/sparks/.config/opencode/vault-codex-auth.txt";
+    key = "vault-codex";
+    format = "yaml";
+  };
 }

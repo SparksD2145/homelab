@@ -1,4 +1,5 @@
 localai: ENC[AES256_GCM,data:J3WLz53z3PuYBc6WyhttcFNa8rVcru1inEWF,iv:B/e3B4s2i5uir+SI/FUH+R6VVh1v0j2WyNRGEwgH4V0=,tag:JyegnwMlKS5AoN/NiqivMA==,type:str]
+vault-cortex: ENC[AES256_GCM,data:1FoHB89+hGlhklHlN72tn3ex/9SOhZs2eJMZ+bVu0Jba2wVZ4MF4QbXk40BPLef8jpVNJxpXGMzvAlLljfnciA==,iv:Nhh2vdMI0hUR1stvXnPO6o0NE2FXsVXh1i8mx0YpPc8=,tag:D74i4z0NBwIECMbZ6AaVJA==,type:str]
 sops:
     age:
         - enc: |
@@ -109,7 +110,7 @@ sops:
             ueLawUtdq/BOrnn8uG8BS8AvDi1vZc7il2Q5ygJO1mOFxbUdjAsvwg==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1l9ujwxvu0ed9ed7aq6yqdqdj9wlky8vvfeqk4y2uu76fedkmq5dqhddh97
-    lastmodified: "2026-11-12T18:41:02Z"
-    mac: ENC[AES256_GCM,data:5bGBX+0i8zFEMHEZrvnOMpzvPPNKMpUT4j0RDDpBsX0kxv2lxLKPy24CiYvYSESr45kAfjrznolgTWJELmZkcQ9aGRNA4L7NQ/1mNF3Dk27QSgVO2Fuc5vjwL3k2wYmorUBfRoJuPK9QXq45qYtlkWMARJ26KbGl8ZnjiCpDpfE=,iv:dt5rCGTBn1I3LFNRZ7fbO5kdQoH2tzBASBeuPr0kNcI=,tag:DFiiDrruXMpXSNFmjrTWlA==,type:str]
+    lastmodified: "2026-12-02T14:54:34Z"
+    mac: ENC[AES256_GCM,data:ci9znsTqsvzJoiRNK3XTKU+8XMNd902hRU9HsFbrhHl8ggvfBkXZuzzaTLdMqyjov0DSEov4zT0V/Cg3UdB7sR0+9BHGkPflC9mjr6LnDWMgR1v/Rgl5RTlTdUvQ+ny/LqE/uN93bBvBLaMRQDFb24WebWkNzRhuSjp4mzAaAWM=,iv:ufWH+IZKIET5rwM6QNLEWy9Wba//KbSCBFIdgzAzrMM=,tag:SLHKUd+GbbWor0JgYvQKsQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
