@@ -24,7 +24,7 @@
     group = config.users.users.sparks.group;
     sopsFile = ./auth.sops.yaml;
     path = "/home/sparks/.config/opencode/vault-cortex-auth.txt";
-    key = "vault-codex";
+    key = "vault-cortex";
     format = "yaml";
   };
 }
