@@ -41,7 +41,6 @@ spec:
               PORT: "8000"
               HOST: "0.0.0.0"
               VAULT_PATH: /obsidian/vault/sparks
-              INDEX_DB_PATH: /data/index.db
               PUBLIC_URL: https://obsidian-cortex.sparks.codes/
 
               # Client-IP trust for rate limiting (see .env.example): the defaults
