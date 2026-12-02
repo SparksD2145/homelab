@@ -39,7 +39,7 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "speed-test.sparks.codes",
     "unifi.sparks.codes",
     "zigbee2mqtt.sparks.codes",
-    "zwavejs2mqt.sparks.codest",
+    "zwavejs2mqtt.sparks.codest",
 
     # # Minecraft Maps
     # "superdigdug-flux-map.sparks.codes",
