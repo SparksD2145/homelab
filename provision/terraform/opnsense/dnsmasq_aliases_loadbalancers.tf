@@ -14,14 +14,6 @@ resource "opnsense_dnsmasq_host" "lb-mqtt" {
   ip_addresses = ["10.10.201.3"]
 }
 
-resource "opnsense_dnsmasq_host" "lb-zwavejs2mqtt" {
-  description = "Zwavejs2mqtt loadbalancer"
-
-  hostname     = "zwavejs2mqtt-actual"
-  domain       = "sparks.codes"
-  ip_addresses = ["10.10.201.4"]
-}
-
 resource "opnsense_dnsmasq_host" "lb-s2s-dns" {
   description = "Site-to-site DNS resolver"
 
