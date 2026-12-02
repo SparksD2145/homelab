@@ -1,0 +1,91 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: zwavejs2mqtt
+  namespace: home
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 5.3.0
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s-charts
+        namespace: flux-system
+      interval: 15m
+  dependsOn:
+    - name: mqtt-broker
+      namespace: home
+  values:
+    # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/library/common/values.schema.json
+    controllers:
+      main:
+        pod:
+          nodeSelector:
+            kubernetes.io/hostname: xray
+        containers:
+          main:
+            image:
+              repository: zwavejs/zwave-js-ui
+              tag: 11.27.1
+            env:
+              TZ: "America/Chicago"
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 50m
+              limits:
+                memory: 512Mi
+                cpu: 100m
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 8091
+          ws:
+            port: 3000
+
+    ingress:
+      main:
+        enabled: true
+        className: "traefik"
+        annotations:
+          hajimari.io/enable: "true"
+          hajimari.io/appName: "ZWaveJS2MQTT"
+          hajimari.io/info: "Z-Wave device dashboard"
+          hajimari.io/icon: "z-wave"
+          hajimari.io/targetBlank: "true"
+        hosts:
+          - host: &host zwavejs2mqtt.sparks.codes
+            paths:
+              - path: "/"
+                pathType: "Prefix"
+                service:
+                  identifier: main
+                  port: http
+        tls:
+          - hosts:
+              - *host
+            secretName: acme-crt-secret-sparks-codes
+
+    persistence:
+      data:
+        enabled: true
+        type: persistentVolumeClaim
+        globalMounts:
+          - path: /usr/src/app/store
+        existingClaim: zwavejs2mqtt-data-pvc
+      usb:
+        enabled: true
+        type: hostPath
+        hostPath: /dev/ttyACM0
+        advancedMounts:
+          main:
+            main:
+              - path: /dev/ttyACM0
+                readOnly: false
