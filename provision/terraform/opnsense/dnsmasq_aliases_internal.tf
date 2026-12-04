@@ -22,7 +22,6 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "media.sparks.codes",
     "metube.sparks.codes",
     "monitoring.sparks.codes",
-    "mqtt.sparks.codes",
     "mqtt-dashboard.sparks.codes",
     "music.sparks.codes",
     "navidrome.sparks.codes",
