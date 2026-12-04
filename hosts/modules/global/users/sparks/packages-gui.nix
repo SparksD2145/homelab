@@ -17,7 +17,7 @@ with pkgs;
   # fun stuff
   vlc
   (discord.override {
-    unwrappedDiscord = pkgs.discord-canary.unwrappedDiscord.overrideAttrs (old: {
+    unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
       nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
       postInstall = (old.postInstall or "") + ''
         for app in $out/opt/*/; do
