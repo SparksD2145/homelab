@@ -25,15 +25,15 @@ spec:
               tag: 1.15.1
             env:
               TZ: "America/Chicago"
-              PUID: 10000
-              PGID: 10000
+              PUID: 1000
+              PGID: 1000
 
       vault-cortex:
         pod:
           securityContext:
-            runAsUser: 10000
-            runAsGroup: 10000
-            fsGroup: 10000
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
             runAsNonRoot: true
         containers:
           main:
