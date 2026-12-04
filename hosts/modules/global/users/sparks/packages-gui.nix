@@ -16,7 +16,7 @@ with pkgs;
 
   # fun stuff
   vlc
-  discord-canary
+  discord
 
   # video editing
   davinci-resolve
