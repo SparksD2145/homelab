@@ -39,7 +39,7 @@ spec:
           main:
             image:
               repository: ghcr.io/aliasunder/vault-cortex
-              tag: 1.2.3
+              tag: 1.2.4
             envFrom:
               - secretRef:
                   name: obsidian-secrets
