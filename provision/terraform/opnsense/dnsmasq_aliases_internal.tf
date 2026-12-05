@@ -6,7 +6,7 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
   is_local_domain = true
 
   alias_records = [
-    # Internal Services
+    # sparks.codes
     "ai.sparks.codes",
     "alertmanager.sparks.codes",
     "auth.sparks.codes",
@@ -15,7 +15,6 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "dashboard.sparks.codes",
     "esphome.sparks.codes",
     "frigate.sparks.codes",
-    "forgejo.iwrite.software",
     "hermes.sparks.codes",
     "home.sparks.codes",
     "local-ai.sparks.codes",
@@ -39,6 +38,16 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "unifi.sparks.codes",
     "zigbee2mqtt.sparks.codes",
     "zwavejs2mqtt.sparks.codes",
+
+    # iwrite.software
+    "iwrite.software",
+    "forgejo.iwrite.software",
+
+    # imake.software
+    "imake.software",
+
+    # sprk.sh
+    "sprk.sh",
 
     # # Minecraft Maps
     # "superdigdug-flux-map.sparks.codes",
