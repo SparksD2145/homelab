@@ -22,7 +22,7 @@ spec:
           main:
             image:
               repository: ghcr.io/new-usemame/calibre-web-nextgen
-              tag: v4.1.77
+              tag: v4.1.78
             env:
               TZ: America/Chicago
               PUID: "0"
