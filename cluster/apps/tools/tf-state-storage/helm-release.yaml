@@ -16,8 +16,6 @@ spec:
         namespace: flux-system
       interval: 15m
   values:
-    defaultPodOptions:
-      hostNetwork: true
     controllers:
       main:
         containers:
