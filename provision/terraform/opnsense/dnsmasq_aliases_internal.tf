@@ -35,6 +35,7 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "router.sparks.codes",
     "search.sparks.codes",
     "speed-test.sparks.codes",
+    "tf-state.sparks.codes",
     "unifi.sparks.codes",
     "zigbee2mqtt.sparks.codes",
     "zwavejs2mqtt.sparks.codes",
