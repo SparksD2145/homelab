@@ -1,0 +1,67 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tf-state-storage
+  namespace: tools
+spec:
+  interval: 15m
+  chart:
+    spec:
+      chart: app-template
+      version: 5.3.0
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s-charts
+        namespace: flux-system
+      interval: 15m
+  values:
+    defaultPodOptions:
+      hostNetwork: true
+    controllers:
+      main:
+        containers:
+          main:
+            image:
+              repository: notifuse/selfhost_s3
+              tag: v1.4
+            env:
+              TZ: "America/Chicago"
+              S3_PORT: 9000
+              S3_BUCKET: "tf-state"
+              S3_REGION: "us-east-1"
+              S3_STORAGE_PATH: "/data"
+            envFrom:
+              - secretRef:
+                  name: tf-state-storage-secrets
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 9000
+    ingress:
+      main:
+        enabled: true
+        className: "traefik"
+        annotations:
+          hajimari.io/enable: "false"
+        hosts:
+          - host: &host tf-state.sparks.codes
+            paths:
+              - path: "/"
+                pathType: "Prefix"
+                service:
+                  identifier: main
+                  port: http
+        tls:
+          - hosts:
+              - *host
+            secretName: acme-crt-secret-sparks-codes
+    persistence:
+      data:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: tf-state-pvc
+        globalMounts:
+          - path: /data

@@ -11,3 +11,4 @@ resources:
   - openspeedtest
   - searxng
   - shlink
+  - tf-state-storage
