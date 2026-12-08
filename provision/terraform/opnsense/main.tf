@@ -1,9 +1,20 @@
 terraform {
+  backend "s3" {
+    bucket = "tf-state"
+    key = "opnsense"
+    region = "us-east-1"
+
+    endpoints = {
+      s3 = "https://tf-state.sparks.codes"
+    }
+  }
+
   required_providers {
     opnsense = {
       source  = "browningluke/opnsense"
       version = "0.26.0"
     }
+
     sops = {
       source  = "carlpett/sops"
       version = "1.4.1"
