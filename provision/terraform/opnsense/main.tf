@@ -1,11 +1,13 @@
 terraform {
   backend "s3" {
     bucket = "tf-state"
-    key = "opnsense"
+    key = "opnsense/terraform.tfstate"
     region = "us-east-1"
 
+    skip_credentials_validation = true
+
     endpoints = {
-      s3 = "https://tf-state.sparks.codes"
+      s3 = "https://sparks.codes/tf-state"
     }
   }
 
