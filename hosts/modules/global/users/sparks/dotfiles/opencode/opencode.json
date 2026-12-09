@@ -7,6 +7,7 @@
             "name": "local-ai.sparks.codes",
             "package": "aisdk:@ai-sdk/openai-compatible",
             "settings": {
+                "headerTimeout": 600000,
                 "baseURL": "https://local-ai.sparks.codes/v1",
                 "chunkTimeout": false,
                 "apiKey": "{file:~/.config/opencode/localai-auth.txt}",
