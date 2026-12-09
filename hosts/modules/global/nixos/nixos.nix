@@ -28,5 +28,7 @@
     sopsFile = ./secret.sops.yaml;
     key = "extra-access-tokens";
     format = "yaml";
+    mode = "0440";
+    group = "wheel";
   };
 }
