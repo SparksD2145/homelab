@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   # Enable Automatic optimization of nix store.
   nix.optimise.automatic = true;
@@ -19,4 +19,14 @@
     "nix-command"
     "flakes"
   ];
+
+  nix.extraOptions = ''
+    !include ${config.sops.secrets.NIX_ACCESS_TOKENS.path}
+  '';
+
+  sops.secrets.NIX_ACCESS_TOKENS = {
+    sopsFile = ./secret.sops.yaml;
+    key = "extra-access-tokens";
+    format = "yaml";
+  };
 }

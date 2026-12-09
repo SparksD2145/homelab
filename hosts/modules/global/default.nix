@@ -12,8 +12,8 @@
         self.nixosModules.comin
         self.nixosModules.hosts-users
         self.nixosModules.home-manager
-        ./i18n.nix
-        ./nixos.nix
+        ./nixos/nixos.nix
+        ./nixos/i18n.nix
       ];
 
       # Globally installed system packages.
