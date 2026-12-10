@@ -16,6 +16,17 @@
                     "smartModelName": true
                 }
             }
+        },
+        "9router": {
+            "name": "ai.sparks.codes",
+            "settings": {
+                "baseURL": "https://9router.sparks.codes/v1",
+                "apiKey": "{file:~/.config/opencode/9router-auth.txt}",
+                "modelsDiscovery": {
+                    "enabled": true,
+                    "smartModelName": true
+                }
+            }
         }
     },
     "lsp": {},

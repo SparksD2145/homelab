@@ -7,7 +7,7 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
 
   alias_records = [
     # sparks.codes
-    "ai.sparks.codes",
+    "9router.sparks.codes",
     "alertmanager.sparks.codes",
     "auth.sparks.codes",
     "bambuddy.sparks.codes",

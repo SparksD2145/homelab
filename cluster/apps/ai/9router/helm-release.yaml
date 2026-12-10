@@ -68,7 +68,7 @@ spec:
           hajimari.io/info: "AI Routing Manager"
           hajimari.io/targetBlank: "true"
         hosts:
-          - host: &host "ai.sparks.codes"
+          - host: &host "9router.sparks.codes"
             paths:
               - path: /
                 pathType: Prefix

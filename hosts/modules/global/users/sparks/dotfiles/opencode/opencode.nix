@@ -18,6 +18,17 @@
     format = "yaml";
   };
 
+  # OpenCode Authentication config
+  sops.secrets.AI_9ROUTER_API_KEY = {
+    mode = "0440";
+    owner = config.users.users.sparks.name;
+    group = config.users.users.sparks.group;
+    sopsFile = ./auth.sops.yaml;
+    path = "/home/sparks/.config/opencode/9router-auth.txt";
+    key = "9router";
+    format = "yaml";
+  };
+
   sops.secrets.VAULT_CORTEX_TOKEN = {
     mode = "0440";
     owner = config.users.users.sparks.name;
