@@ -41,14 +41,14 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "zwavejs2mqtt.sparks.codes",
 
     # iwrite.software
-    "iwrite.software",
+    # "iwrite.software",
     "forgejo.iwrite.software",
 
     # imake.software
-    "imake.software",
+    # "imake.software",
 
     # sprk.sh
-    "sprk.sh",
+    # "sprk.sh",
 
     # # Minecraft Maps
     # "superdigdug-flux-map.sparks.codes",
