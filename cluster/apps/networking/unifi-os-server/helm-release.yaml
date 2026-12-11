@@ -38,18 +38,18 @@ spec:
                       "-c",
                       "echo $HOST_IP host.docker.internal >> /etc/hosts",
                     ]
-          # discovery-relay:
-          #   image:
-          #     repository: ghcr.io/lemker/unifi-os-server
-          #     tag: v1.8.0
-          #   env:
-          #     TZ: "America/Chicago"
-          #     HOST_IP: *hostIP
-          #     UOS_SYSTEM_IP: unifi.sparks.codes
-          #   command:
-          #     - /usr/local/sbin/uos-discovery-forwarder
-          #     - "10001"
-          #     - unifi-os-server-discovery-svc.unifi.svc.cluster.local:10001
+          discovery-relay:
+            image:
+              repository: ghcr.io/lemker/unifi-os-server
+              tag: v1.8.0
+            env:
+              TZ: "America/Chicago"
+              HOST_IP: *hostIP
+              UOS_SYSTEM_IP: unifi.sparks.codes
+            command:
+              - /usr/local/sbin/uos-discovery-forwarder
+              - "10001"
+              - unifi-os-server-discovery-svc.unifi.svc.cluster.local:10001
     persistence:
       persistent:
         enabled: true
@@ -62,10 +62,6 @@ spec:
             subPath: data
           - path: /srv
             subPath: srv
-          - path: /var/lib/unifi
-            subPath: unifi
-          - path: /var/lib/mongodb
-            subPath: mongodb
           - path: /etc/rabbitmq/ssl
             subPath: rabbitmq
         size: 75Gi
