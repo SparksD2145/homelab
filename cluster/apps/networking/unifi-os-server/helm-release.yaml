@@ -41,7 +41,7 @@ spec:
           discovery-relay:
             image:
               repository: ghcr.io/lemker/unifi-os-server
-              tag: v1.8.0
+              tag: v2.0.0
             env:
               TZ: "America/Chicago"
               HOST_IP: *hostIP
