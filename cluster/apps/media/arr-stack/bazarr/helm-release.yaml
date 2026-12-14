@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: lscr.io/linuxserver/bazarr
-              tag: 1.6.3-development
+              tag: 1.6.4-development
             env:
               TZ: America/Chicago
               PUID: 1000
