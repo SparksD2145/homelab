@@ -24,7 +24,7 @@ spec:
           main:
             image:
               repository: quay.io/keycloak/keycloak
-              tag: 26.8.2
+              tag: 26.8.3
             args:
               - start
             env:
