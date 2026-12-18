@@ -34,7 +34,7 @@ spec:
               - ALL
         image:
           repository: ghcr.io/hyperspike/valkey-operator
-          tag: v0.5.1
+          tag: v0.5.2
         resources:
           limits:
             cpu: 500m
