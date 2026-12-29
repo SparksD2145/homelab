@@ -24,6 +24,7 @@ resource "opnsense_dnsmasq_host" "lb_internal-services" {
     "mqtt-dashboard.sparks.codes",
     "music.sparks.codes",
     "navidrome.sparks.codes",
+    "ncps.sparks.codes",
     "netboot.sparks.codes",
     "notify.sparks.codes",
     "obsidian.sparks.codes",

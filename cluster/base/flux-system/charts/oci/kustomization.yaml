@@ -4,4 +4,5 @@ resources:
   - immich-charts.yaml
   - kopiur-charts.yaml
   - litellm-charts.yaml
+  - ncps-charts.yaml
   - valkey-operator-charts.yaml

@@ -6,6 +6,7 @@ resources:
   - bambuddy
   - hajimari
   - littlelink
+  - ncps
   - netboot.xyz
   - ntfy
   - openspeedtest

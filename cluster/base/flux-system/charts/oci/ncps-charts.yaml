@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: ncps-oci-charts
+  namespace: flux-system
+spec:
+  interval: 15m
+  url: oci://ghcr.io/kalbasit/helm/ncps
+  ref:
+    tag: v0.10.1
