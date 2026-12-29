@@ -7,7 +7,7 @@ resource "opnsense_dnsmasq_host" "lb-unifi" {
 }
 
 resource "opnsense_dnsmasq_host" "lb-mqtt" {
-  description = "Emqx loadbalancer"
+  description = "mosquitto loadbalancer"
 
   hostname     = "mqtt"
   domain       = "sparks.codes"

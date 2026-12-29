@@ -12,7 +12,6 @@ resources:
   - cnpg-charts.yaml
   - deliveryhero-charts.yaml
   - descheduler-charts.yaml
-  - emqx-charts.yaml
   - external-dns-charts.yaml
   - emberstack-charts.yaml
   - falco-security-charts.yaml
