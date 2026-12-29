@@ -31,4 +31,17 @@
     mode = "0440";
     group = "wheel";
   };
+
+  # Enable NCPS Binary Cache
+  nix.settings = {
+    substituters = [
+      "http://ncps.sparks.codes"
+      "https://cache.nixos.org"
+    ];
+
+    trusted-public-keys = [
+      "ncps.sparks.codes:hSpyf1do0Gsut95IqcHJ4X68v9M/3i5KgsFACCf34HQ="
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    ];
+  };
 }
