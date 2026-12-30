@@ -22,7 +22,7 @@ spec:
           main:
             image:
               repository: binwiederhier/ntfy
-              tag: "v2.40"
+              tag: "v2.41"
             env:
               TZ: America/Chicago
             args:
