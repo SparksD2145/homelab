@@ -22,7 +22,7 @@ spec:
           main:
             image:
               repository: ghcr.io/lemker/unifi-os-server
-              tag: v2.0.0
+              tag: v2.1.0
             env:
               TZ: "America/Chicago"
               HOST_IP: &hostIP 10.10.201.2
